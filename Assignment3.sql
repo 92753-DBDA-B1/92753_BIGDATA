@@ -76,8 +76,8 @@ select deptno,job,count(*) from emp group by deptno, job with cube;
 
 
 3. Display only subtotals of deptwise employees and groupwise employees (count).
-select deptno, job, count(*), grouping(deptno,job), grouping(job,deptno) from emp
-group by job,deptno with cube;
+select deptno, job, count(*) cnt , grouping_id from emp
+group by job,deptno with cube having grouping_id in (2,1) order by deptno;
 
 
 4. Print number of contacts per district.

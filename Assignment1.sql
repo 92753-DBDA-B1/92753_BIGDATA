@@ -1,8 +1,7 @@
 #Execute following queries on "emp" and "dept" dataset using CTE.
 
 1. Find emp with max sal of each dept.
-with max_sal as
-with sum_sal as  (select deptno, sum(sal) sum from emp group by deptno) select * from sum_sal;
+with sum_sal as  (select deptno, max(sal) sum from emp group by deptno) select * from sum_sal;
 +--------+----------+
 | deptno | sum      |
 +--------+----------+
@@ -53,7 +52,7 @@ with categories as
     -> else 'rich'
     -> end category
     -> from emp)
-    -> select category ,count(category)from categories group by category;
+    -> select category, count(category) from categories group by category;
 +----------+-----------------+
 | category | count(category) |
 +----------+-----------------+
